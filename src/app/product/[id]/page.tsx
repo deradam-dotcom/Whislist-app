@@ -62,7 +62,7 @@ const ProductPage = ({ params }: ProductPageProps) => {
           <span className="mb-2 text-sm font-medium uppercase tracking-wide text-blue-600">
             {product.category}
           </span>
-          <h1 className="mb-4 text-3xl font-bold text-gray-900">{product.title}</h1>
+          <h1 className="mb-4 text-3xl font-bold text-black">{product.title}</h1>
 
           <div className="mb-4 flex items-center gap-2">
             <div className="flex items-center gap-1">

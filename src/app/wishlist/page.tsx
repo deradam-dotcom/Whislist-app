@@ -22,7 +22,7 @@ const WishlistPage = () => {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold text-gray-900">My Wishlist</h1>
+      <h1 className="mb-8 text-3xl font-bold text-black">My Wishlist</h1>
       <div className="space-y-4">
         {items.map((product) => (
           <div
@@ -41,12 +41,12 @@ const WishlistPage = () => {
             <div className="flex-grow">
               <Link
                 href={`/product/${product.id}`}
-                className="text-lg font-medium text-gray-900 transition-colors hover:text-blue-600"
+                className="text-lg font-medium text-black transition-colors hover:text-blue-600"
               >
                 {product.title}
               </Link>
               <p className="mt-1 text-sm text-gray-500">{product.category}</p>
-              <p className="mt-1 text-lg font-bold text-gray-900">${product.price.toFixed(2)}</p>
+              <p className="mt-1 text-lg font-bold text-black">${product.price.toFixed(2)}</p>
             </div>
             <button
               onClick={() => removeItem(product.id)}
