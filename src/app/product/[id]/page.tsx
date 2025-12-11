@@ -7,6 +7,7 @@ import { ArrowLeft, Star } from 'lucide-react';
 import LoadingSpinner from '@/components/LoadingSpinner';
 import WishlistButton from '@/components/WishlistButton';
 import { useProduct } from '@/hooks/useProducts';
+import useWishlistStore from '@/store/useWishlistStore';
 
 type ProductPageProps = {
   params: Promise<{ id: string }>;
@@ -15,6 +16,8 @@ type ProductPageProps = {
 const ProductPage = ({ params }: ProductPageProps) => {
   const { id } = use(params);
   const { product, isLoading, error } = useProduct(Number(id));
+  const { items } = useWishlistStore();
+  const isWishlisted = product ? items.some((item) => item.id === product.id) : false;
 
   if (isLoading) {
     return <LoadingSpinner />;
@@ -88,7 +91,9 @@ const ProductPage = ({ params }: ProductPageProps) => {
 
           <div className="mt-auto flex items-center gap-4">
             <WishlistButton product={product} size="lg" />
-            <span className="text-sm text-gray-500">Add to Wishlist</span>
+            <span className="text-sm text-gray-500">
+              {isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}
+            </span>
           </div>
         </div>
       </div>
