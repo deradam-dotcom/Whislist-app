@@ -24,10 +24,10 @@ const ProductPage = ({ params }: ProductPageProps) => {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
         <div className="text-center">
-          <p className="text-lg text-red-600">{error || 'Product not found'}</p>
+          <p className="text-lg text-error">{error || 'Product not found'}</p>
           <Link
             href="/"
-            className="mt-4 inline-block rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+            className="mt-4 inline-block rounded-lg bg-primary px-4 py-2 text-white hover:bg-primary-hover"
           >
             Back to Products
           </Link>
@@ -40,13 +40,13 @@ const ProductPage = ({ params }: ProductPageProps) => {
     <div>
       <Link
         href="/"
-        className="mb-8 inline-flex items-center gap-2 text-gray-600 transition-colors hover:text-blue-600"
+        className="mb-8 inline-flex items-center gap-2 text-text-secondary transition-colors hover:text-primary"
       >
         <ArrowLeft className="h-4 w-4" />
         <span>Back to Products</span>
       </Link>
       <div className="grid gap-8 lg:grid-cols-2">
-        <div className="relative aspect-square overflow-hidden rounded-2xl bg-white p-8 shadow-lg">
+        <div className="relative aspect-square overflow-hidden rounded-2xl bg-bg-card p-8 shadow-lg">
           <Image
             src={product.image}
             alt={product.title}

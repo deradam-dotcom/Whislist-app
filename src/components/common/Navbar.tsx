@@ -11,11 +11,11 @@ const Navbar = () => {
   const isActive = (path: string) => pathname === path;
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-gray-200 bg-white shadow-sm">
+    <nav className="sticky top-0 z-50 border-b border-border bg-bg-primary shadow-sm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 text-xl font-bold text-gray-900">
-            <ShoppingBag className="h-6 w-6 text-blue-600" />
+          <Link href="/" className="flex items-center gap-2 text-xl font-bold text-text-primary">
+            <ShoppingBag className="h-6 w-6 text-primary" />
             <span>Wishlist App</span>
           </Link>
 
@@ -23,7 +23,7 @@ const Navbar = () => {
             <Link
               href="/"
               className={`text-sm font-medium transition-colors ${
-                isActive('/') ? 'text-blue-600' : 'text-gray-600 hover:text-gray-900'
+                isActive('/') ? 'text-primary' : 'text-text-secondary hover:text-text-primary'
               }`}
             >
               Products
@@ -31,10 +31,12 @@ const Navbar = () => {
             <Link
               href="/wishlist"
               className={`relative flex items-center gap-1 text-sm font-medium transition-colors ${
-                isActive('/wishlist') ? 'text-blue-600' : 'text-gray-600 hover:text-gray-900'
+                isActive('/wishlist')
+                  ? 'text-primary'
+                  : 'text-text-secondary hover:text-text-primary'
               }`}
             >
-              <Heart className={`h-4 w-4 ${isActive('/wishlist') ? 'fill-blue-600' : ''}`} />
+              <Heart className={`h-4 w-4 ${isActive('/wishlist') ? 'fill-primary' : ''}`} />
               <span>Wishlist</span>
               <WishlistBadge />
             </Link>

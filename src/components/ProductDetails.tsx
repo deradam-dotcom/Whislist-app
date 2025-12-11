@@ -15,10 +15,10 @@ const ProductDetails = ({ product }: ProductDetailsProps) => {
 
   return (
     <div className="flex flex-col">
-      <span className="mb-2 text-sm font-medium uppercase tracking-wide text-blue-600">
+      <span className="mb-2 text-sm font-medium uppercase tracking-wide text-primary">
         {product.category}
       </span>
-      <h1 className="mb-4 text-3xl font-bold text-black">{product.title}</h1>
+      <h1 className="mb-4 text-3xl font-bold text-text-primary">{product.title}</h1>
 
       <div className="mb-4 flex items-center gap-2">
         <div className="flex items-center gap-1">
@@ -27,24 +27,24 @@ const ProductDetails = ({ product }: ProductDetailsProps) => {
               key={i}
               className={`h-5 w-5 ${
                 i < Math.round(product.rating.rate)
-                  ? 'fill-yellow-400 text-yellow-400'
-                  : 'text-gray-300'
+                  ? 'fill-accent-yellow text-accent-yellow'
+                  : 'text-text-light'
               }`}
             />
           ))}
         </div>
-        <span className="text-sm text-gray-500">
+        <span className="text-sm text-text-muted">
           {product.rating.rate} ({product.rating.count} reviews)
         </span>
       </div>
 
-      <p className="mb-6 text-3xl font-bold text-black">${product.price.toFixed(2)}</p>
+      <p className="mb-6 text-3xl font-bold text-text-primary">${product.price.toFixed(2)}</p>
 
-      <p className="mb-8 leading-relaxed text-gray-600">{product.description}</p>
+      <p className="mb-8 leading-relaxed text-text-secondary">{product.description}</p>
 
       <div className="mt-auto flex items-center gap-4">
         <WishlistButton product={product} size="lg" />
-        <span className="text-sm text-gray-500">
+        <span className="text-sm text-text-muted">
           {isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}
         </span>
       </div>

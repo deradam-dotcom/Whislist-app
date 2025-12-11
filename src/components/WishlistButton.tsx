@@ -39,12 +39,14 @@ const WishlistButton = ({ product, size = 'md' }: WishlistButtonProps) => {
   return (
     <button
       onClick={handleClick}
-      className={`${sizeClasses[size]} flex items-center justify-center rounded-full cursor-pointer bg-white shadow-md transition-all duration-200 hover:scale-110 hover:shadow-lg`}
+      className={`${sizeClasses[size]} flex cursor-pointer items-center justify-center rounded-full bg-bg-card shadow-md transition-all duration-200 hover:scale-110 hover:shadow-lg`}
       aria-label={isWishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
     >
       <Heart
         className={`${iconSizes[size]} transition-colors duration-200 ${
-          isWishlisted ? 'fill-red-500 text-red-500' : 'text-gray-400 hover:text-red-400'
+          isWishlisted
+            ? 'fill-accent-red text-accent-red'
+            : 'text-text-light hover:text-accent-red-light'
         }`}
       />
     </button>

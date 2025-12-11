@@ -15,10 +15,10 @@ const Home = () => {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
         <div className="text-center">
-          <p className="text-lg text-red-600">{error}</p>
+          <p className="text-lg text-error">{error}</p>
           <button
             onClick={() => window.location.reload()}
-            className="mt-4 rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+            className="mt-4 rounded-lg bg-primary px-4 py-2 text-white hover:bg-primary-hover"
           >
             Try Again
           </button>
@@ -29,7 +29,7 @@ const Home = () => {
 
   return (
     <div>
-      <h1 className="mb-8 text-3xl font-bold text-black">Products</h1>
+      <h1 className="mb-8 text-3xl font-bold text-text-primary">Products</h1>
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {products.map((product) => (
           <ProductCard key={product.id} product={product} />
