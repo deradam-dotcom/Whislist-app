@@ -3,12 +3,10 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Heart, ShoppingBag } from 'lucide-react';
-import useWishlistStore from '@/store/useWishlistStore';
+import WishlistBadge from '../WishlistBadge';
 
-const Navigation = () => {
+const Navbar = () => {
   const pathname = usePathname();
-  const { items } = useWishlistStore();
-  const wishlistCount = items.length;
 
   const isActive = (path: string) => pathname === path;
 
@@ -32,17 +30,13 @@ const Navigation = () => {
             </Link>
             <Link
               href="/wishlist"
-              className={`flex items-center gap-1 text-sm font-medium transition-colors ${
+              className={`relative flex items-center gap-1 text-sm font-medium transition-colors ${
                 isActive('/wishlist') ? 'text-blue-600' : 'text-gray-600 hover:text-gray-900'
               }`}
             >
               <Heart className={`h-4 w-4 ${isActive('/wishlist') ? 'fill-blue-600' : ''}`} />
               <span>Wishlist</span>
-              {wishlistCount > 0 && (
-                <span className="ml-1 rounded-full bg-blue-600 px-2 py-0.5 text-xs font-semibold text-white">
-                  {wishlistCount}
-                </span>
-              )}
+              <WishlistBadge />
             </Link>
           </div>
         </div>
@@ -51,4 +45,4 @@ const Navigation = () => {
   );
 };
 
-export default Navigation;
+export default Navbar;

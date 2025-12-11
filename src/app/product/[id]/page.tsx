@@ -45,7 +45,6 @@ const ProductPage = ({ params }: ProductPageProps) => {
         <ArrowLeft className="h-4 w-4" />
         <span>Back to Products</span>
       </Link>
-
       <div className="grid gap-8 lg:grid-cols-2">
         <div className="relative aspect-square overflow-hidden rounded-2xl bg-white p-8 shadow-lg">
           <Image
