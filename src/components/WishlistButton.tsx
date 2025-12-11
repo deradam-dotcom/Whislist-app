@@ -26,7 +26,6 @@ const WishlistButton = ({ product, size = 'md' }: WishlistButtonProps) => {
   };
 
   const handleClick = (e: React.MouseEvent) => {
-    e.preventDefault();
     e.stopPropagation();
 
     if (isWishlisted) {

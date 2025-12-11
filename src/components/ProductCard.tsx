@@ -26,7 +26,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
           </div>
         </div>
         <div className="p-4">
-          <h3 className="mb-2 line-clamp-2 text-sm font-medium text-gray-900 transition-colors group-hover:text-blue-600">
+          <h3 className="mb-2 line-clamp-2 h-10 text-sm font-medium text-gray-900 transition-colors group-hover:text-blue-600">
             {product.title}
           </h3>
           <div className="flex items-center justify-between">
