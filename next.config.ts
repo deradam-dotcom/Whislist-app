@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
       {
         protocol: 'https',
         hostname: 'localhost'
+      },
+      {
+        protocol: 'https',
+        hostname: 'fakestoreapi.com'
       }
     ]
   },
