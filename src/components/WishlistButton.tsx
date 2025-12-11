@@ -10,8 +10,8 @@ type WishlistButtonProps = {
 };
 
 const WishlistButton = ({ product, size = 'md' }: WishlistButtonProps) => {
-  const { addItem, removeItem, isInWishlist } = useWishlistStore();
-  const isWishlisted = isInWishlist(product.id);
+  const { items, addItem, removeItem } = useWishlistStore();
+  const isWishlisted = items.some((item) => item.id === product.id);
 
   const sizeClasses = {
     sm: 'h-8 w-8',
