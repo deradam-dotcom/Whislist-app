@@ -5,7 +5,6 @@ import reactCompiler from 'eslint-plugin-react-compiler';
 import unusedImports from 'eslint-plugin-unused-imports';
 
 export default [
-  // Global ignores
   {
     ignores: [
       '**/node_modules',
